@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minfo — Track Android phone prices in Bangladesh</title>
+  <meta name="description" content="Minfo checks Android phone prices in Bangladesh once a day. Track a specific model or variant, compare official and unofficial prices, and get notified when prices change.">
+  <meta name="theme-color" content="#F4F0E4">
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m0 0 6 6m-6-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6M10 19a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.9a5.4 5.4 0 0 0-7.6 0L12 7.1l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 22l8.8-8.5a5.4 5.4 0 0 0 0-7.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v18L12 17l-6 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 4.2c.3-1.2-.9-2.2-2-1.8L2.6 9.2c-1.3.5-1.2 2.3.1 2.7l4.4 1.4 1.7 5.3c.4 1.2 1.9 1.5 2.8.6l2.5-2.6 4.5 3.3c1 .7 2.4.2 2.7-1l3.5-14.7ZM9.3 13l9.7-6c.2-.1.4.1.2.3l-8 7.4c-.3.3-.5.6-.5 1l-.3 2.3-.9-3 .1-.1Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Minfo home">
+        <img src="assets/app-icon.png" alt="" width="34" height="34">
+        <span>Minfo</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only" data-en="Open menu" data-bn="মেনু খুলুন">Open menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#why" data-en="Why Minfo" data-bn="কেন Minfo">Why Minfo</a>
+        <a href="#how" data-en="How it works" data-bn="কীভাবে কাজ করে">How it works</a>
+        <a href="#inside" data-en="Inside the app" data-bn="অ্যাপের ভেতরে">Inside the app</a>
+        <a href="#questions" data-en="Questions" data-bn="প্রশ্ন">Questions</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-site-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-site-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+        </div>
+        <a class="header-cta" href="https://t.me/AndroidFlashVerse" target="_blank" rel="noopener">
+          <span data-en="Download App" data-bn="অ্যাপ ডাউনলোড">Download App</span>
+          <svg aria-hidden="true"><use href="#i-telegram"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="pulse" aria-hidden="true"></span> <span data-en="Android price tracker for Bangladesh" data-bn="বাংলাদেশের জন্য অ্যান্ড্রয়েড প্রাইস ট্র্যাকার">Android price tracker for Bangladesh</span></p>
+        <h1 id="hero-title" data-lang-html="1" data-en="Keep an eye on phone prices <em>before</em> you buy." data-bn="ফোন কেনার আগে দামটা <em>নজরে রাখুন</em>।">Keep an eye on phone prices <em>before</em> you buy.</h1>
+        <p class="hero-lede" data-en="Minfo checks Android phone prices in Bangladesh once a day. You can track a specific model or RAM/storage variant, see official and unofficial prices separately, and get a notification when the price goes up or down." data-bn="Minfo দিনে একবার বাংলাদেশের অ্যান্ড্রয়েড ফোনের দাম চেক করে। নির্দিষ্ট মডেল বা RAM/Storage ভ্যারিয়েন্ট ট্র্যাক করতে পারবেন, Official আর Unofficial দাম আলাদা করে দেখতে পারবেন, আর দাম কমলে বা বাড়লে নোটিফিকেশন পাবেন।">Minfo checks Android phone prices in Bangladesh once a day. You can track a specific model or RAM/storage variant, see official and unofficial prices separately, and get a notification when the price goes up or down.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/AndroidFlashVerse" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-telegram"/></svg> <span data-en="Download App" data-bn="অ্যাপ ডাউনলোড">Download App</span></a>
+          <a class="text-link" href="#inside"><span data-en="See the app" data-bn="অ্যাপটি দেখুন">See the app</span> <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+        <ul class="hero-facts" aria-label="Product facts">
+          <li data-en="Free &amp; ad-free" data-bn="ফ্রি ও বিজ্ঞাপনমুক্ত" data-lang-html="1">Free &amp; ad-free</li>
+          <li data-en="English / বাংলা" data-bn="English / বাংলা">English / <span lang="bn">বাংলা</span></li>
+          <li>Android 8.0+</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" aria-label="Illustration of the Minfo Android app showing a watchlist and a price-drop alert">
+        <span class="hero-watermark" aria-hidden="true">৳</span>
+        <div class="check-stamp" aria-hidden="true">
+          <span data-en="Demo check" data-bn="ডেমো চেক">Demo check</span>
+          <strong>11:00 AM</strong>
+          <span data-en="Not live" data-bn="লাইভ নয়">Not live</span>
+        </div>
+
+        <div class="phone phone-hero">
+          <div class="phone-side phone-side-left" aria-hidden="true"></div>
+          <div class="phone-side phone-side-right" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="status-icons"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></span>
+            </div>
+            <div class="hero-app">
+              <div class="app-top">
+                <span class="mini-brand"><img src="assets/app-icon.png" alt="" width="22" height="22"> Minfo</span>
+                <span class="mini-icon"><svg aria-hidden="true"><use href="#i-bell"/></svg><i class="unread-dot"></i></span>
+              </div>
+              <div class="app-greeting">
+                <span class="app-date">MONDAY, 30 NOVEMBER</span>
+                <h2><span data-en="Good morning, Fahad" data-bn="সুপ্রভাত, ফাহাদ">Good morning, Fahad</span></h2>
+                <p><span data-en="Prices are checked once daily at 11 AM." data-bn="প্রতিদিন সকাল ১১টায় দাম চেক করা হয়।">Prices are checked once daily at 11 AM.</span></p>
+              </div>
+              <div class="app-panel">
+                <div class="panel-head">
+                  <span class="mini-label" data-en="Your watchlist" data-bn="আপনার ওয়াচলিস্ট">Your watchlist</span>
+                  <span class="see-all" data-en="See all" data-bn="সব দেখুন">See all</span>
+                </div>
+                <div class="watch-row">
+                  <span class="device-thumb" style="--device-a:#d7e5e2;--device-b:#6d8781;">
+                    <span class="device-body"><i class="camera-cluster"></i><b>S</b></span>
+                  </span>
+                  <span class="watch-main">
+                    <strong>Galaxy A35 5G</strong>
+                    <small>8/128GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></small>
+                  </span>
+                  <span class="watch-price">
+                    <strong>৳41,999</strong>
+                    <span class="delta down">↓ ৳1,500</span>
+                  </span>
+                </div>
+                <div class="watch-row">
+                  <span class="device-thumb" style="--device-a:#e9dfd3;--device-b:#947b64;">
+                    <span class="device-body"><i class="camera-cluster"></i><b>R</b></span>
+                  </span>
+                  <span class="watch-main">
+                    <strong>Redmi Note 14 Pro</strong>
+                    <small>8/256GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></small>
+                  </span>
+                  <span class="watch-price">
+                    <strong>৳34,999</strong>
+                    <span class="delta up">↑ ৳500</span>
+                  </span>
+                </div>
+                <div class="watch-row">
+                  <span class="device-thumb" style="--device-a:#e7e3d8;--device-b:#7f7b61;">
+                    <span class="device-body"><i class="camera-cluster"></i><b>R</b></span>
+                  </span>
+                  <span class="watch-main">
+                    <strong>Realme 13 Pro+</strong>
+                    <small>12/256GB · <span data-en="Imported" data-bn="আনঅফিসিয়াল">Imported</span></small>
+                  </span>
+                  <span class="watch-price">
+                    <strong>৳42,426</strong>
+                    <span class="delta down">↓ ৳2,200</span>
+                  </span>
+                </div>
+              </div>
+              <div class="app-panel recent-panel">
+                <div class="panel-head">
+                  <span class="mini-label" data-en="Recent price changes" data-bn="সাম্প্রতিক দাম পরিবর্তন">Recent price changes</span>
+                  <span class="see-all" data-en="See all" data-bn="সব দেখুন">See all</span>
+                </div>
+                <div class="watch-row">
+                  <span class="device-thumb" style="--device-a:#d7e5e2;--device-b:#6d8781;">
+                    <span class="device-body"><i class="camera-cluster"></i><b>S</b></span>
+                  </span>
+                  <span class="watch-main">
+                    <strong>Galaxy A35 5G</strong>
+                    <small><span data-en="4 variants · 8/128GB" data-bn="৪টি ভ্যারিয়েন্ট · ৮/১২৮GB">4 variants · 8/128GB</span></small>
+                  </span>
+                  <span class="watch-price">
+                    <strong>৳41,999</strong>
+                    <span class="delta down">↓ ৳1,500</span>
+                  </span>
+                </div>
+                <div class="watch-row">
+                  <span class="device-thumb" style="--device-a:#e9dfd3;--device-b:#947b64;">
+                    <span class="device-body"><i class="camera-cluster"></i><b>R</b></span>
+                  </span>
+                  <span class="watch-main">
+                    <strong>Redmi Note 14 Pro</strong>
+                    <small><span data-en="3 variants · 8/256GB" data-bn="৩টি ভ্যারিয়েন্ট · ৮/২৫৬GB">3 variants · 8/256GB</span></small>
+                  </span>
+                  <span class="watch-price">
+                    <strong>৳34,999</strong>
+                    <span class="delta up">↑ ৳500</span>
+                  </span>
+                </div>
+              </div>
+              <nav class="app-nav" aria-hidden="true">
+                <span class="active"><svg><use href="#i-home"/></svg><span data-en="Home" data-bn="হোম">Home</span></span>
+                <span><svg><use href="#i-search"/></svg><span data-en="Explore" data-bn="খুঁজুন">Explore</span></span>
+                <span><svg><use href="#i-heart"/></svg><span data-en="Watchlist" data-bn="ওয়াচলিস্ট">Watchlist</span></span>
+                <span><svg><use href="#i-user"/></svg><span data-en="Profile" data-bn="প্রোফাইল">Profile</span></span>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-float">
+          <div class="alert-icon"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></div>
+          <div class="alert-copy">
+            <span class="alert-kicker" data-en="Example alert · price drop" data-bn="উদাহরণ সতর্কতা · দাম কমেছে">Example alert · price drop</span>
+            <strong data-en="Galaxy A35 5G is ৳1,500 cheaper" data-bn="Galaxy A35 5G এখন ৳১,৫০০ সস্তা">Galaxy A35 5G is ৳1,500 cheaper</strong>
+            <small data-en="8/128GB · Official now ৳41,999. Checked at 11:00 AM." data-bn="৮/১২৮GB · অফিসিয়াল এখন ৳৪১,৯৯৯। ১১:০০ AM-এ চেক করা হয়েছে।">8/128GB · Official now ৳41,999. Checked at 11:00 AM.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-tape" aria-label="Illustrative demo watchlist prices">
+      <div class="tape-label"><span data-en="Demo watchlist" data-bn="ডেমো ওয়াচলিস্ট">Demo watchlist</span> <span data-en="Illustrative prices" data-bn="উদাহরণমূলক দাম">Illustrative prices</span></div>
+      <div class="tape-window">
+        <div class="tape-track">
+          <div class="tape-group">
+            <span><b>Galaxy A35 5G</b> 8/128 official <em class="delta down">৳41,999 ↓1,500</em></span>
+            <span><b>Redmi Note 14 Pro</b> 8/256 official <em class="delta up">৳34,999 ↑500</em></span>
+            <span><b>Realme 13 Pro+</b> 12/256 imported <em class="delta down">৳42,426 ↓2,200</em></span>
+            <span><b>Infinix Hot 60 Pro</b> 8/256 official <em class="flat">৳20,999 no change</em></span>
+            <span><b>Galaxy A35 5G</b> 8/128 imported <em class="delta down">৳36,900 ↓700</em></span>
+            <span><b>Redmi Note 14 Pro</b> 12/256 official <em class="flat">৳39,999 no change</em></span>
+          </div>
+          <div class="tape-group" aria-hidden="true">
+            <span><b>Galaxy A35 5G</b> 8/128 official <em class="delta down">৳41,999 ↓1,500</em></span>
+            <span><b>Redmi Note 14 Pro</b> 8/256 official <em class="delta up">৳34,999 ↑500</em></span>
+            <span><b>Realme 13 Pro+</b> 12/256 imported <em class="delta down">৳42,426 ↓2,200</em></span>
+            <span><b>Infinix Hot 60 Pro</b> 8/256 official <em class="flat">৳20,999 no change</em></span>
+            <span><b>Galaxy A35 5G</b> 8/128 imported <em class="delta down">৳36,900 ↓700</em></span>
+            <span><b>Redmi Note 14 Pro</b> 12/256 official <em class="flat">৳39,999 no change</em></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why shell" id="why" aria-labelledby="why-title">
+      <div class="section-label"><span>01</span> <span data-en="Why people use it" data-bn="কেন ব্যবহার করবেন">Why people use it</span></div>
+      <div class="why-grid">
+        <h2 id="why-title" data-lang-html="1" data-en="Phone prices here don’t stay <em>in one place.</em>" data-bn="এখানে ফোনের দাম সব সময় <em>এক জায়গায় থাকে না।</em>">Phone prices here don’t stay <em>in one place.</em></h2>
+        <div class="why-copy">
+          <p><span data-en="In Bangladesh, the same phone can have different prices depending on whether it’s official or unofficial, and which RAM/storage variant you’re looking at. A price can drop after a discount, or go up when costs change." data-bn="বাংলাদেশে একই ফোনের দাম Official নাকি Unofficial, আর কোন RAM/Storage ভ্যারিয়েন্ট—এর উপর নির্ভর করে আলাদা হয়। ডিসকাউন্টে দাম কমতেও পারে, আবার খরচ বদলালে বাড়তেও পারে।">In Bangladesh, the same phone can have different prices depending on whether it’s official or unofficial, and which RAM/storage variant you’re looking at. A price can drop after a discount, or go up when costs change.</span></p>
+          <p><span data-en="Minfo keeps track of the exact phone you care about. It checks prices once a day and shows you what changed since the last check, so you don’t have to keep checking shop pages yourself." data-bn="Minfo আপনার পছন্দের নির্দিষ্ট ফোনটার দিকে নজর রাখে। দিনে একবার দাম চেক করে আগের চেকের তুলনায় কী পরিবর্তন হয়েছে দেখায়, যাতে বারবার দোকানের পেজ ঘাঁটতে না হয়।">Minfo keeps track of the exact phone you care about. It checks prices once a day and shows you what changed since the last check, so you don’t have to keep checking shop pages yourself.</span></p>
+          <div class="margin-note">
+            <span class="note-rule" aria-hidden="true"></span>
+            <p><span data-en="It checks once a day, which is enough for most people buying a phone." data-bn="দিনে একবার চেক করাই যথেষ্ট, ফোন কেনার আগে বেশিরভাগ মানুষের জন্য এটাই কাজের।">It checks once a day, which is enough for most people buying a phone.</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="why-contrast" aria-label="What Minfo shows">
+        <div>
+          <span class="contrast-kicker" data-en="On a shop page" data-bn="দোকানের পেজে">On a shop page</span>
+          <p data-en="You see today’s listed price." data-bn="আজকের দেওয়া দামটা দেখবেন।">You see today’s listed price.</p>
+        </div>
+        <div class="contrast-arrow" aria-hidden="true">→</div>
+        <div class="contrast-minfo">
+          <span class="contrast-kicker" data-en="In Minfo" data-bn="Minfo-তে">In Minfo</span>
+          <p data-en="You see today’s price, the previous price, and how much it changed." data-bn="আজকের দাম, আগের দাম, আর কতটা বদলেছে—সব একসাথে দেখবেন।">You see today’s price, the previous price, and how much it changed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section variant-section shell" aria-labelledby="variant-title">
+      <div class="variant-copy">
+        <div class="section-label"><span>02</span> <span data-en="Exact variants" data-bn="নির্দিষ্ট ভ্যারিয়েন্ট">Exact variants</span></div>
+        <h2 id="variant-title" data-lang-html="1" data-en="The same model can have <em>different prices.</em>" data-bn="একই মডেলের দাম <em>আলাদা হতে পারে।</em>">The same model can have <em>different prices.</em></h2>
+        <p><span data-en="A Galaxy A35 isn’t just one price. The 8/128 official unit, the 8/128 unofficial unit, and the 8/256 versions can all be priced differently." data-bn="একটা Galaxy A35 মানেই একটাই দাম নয়। ৮/১২৮ Official, ৮/১২৮ Unofficial, আর ৮/২৫৬ ভার্সন—এগুলোর দাম আলাদা হতে পারে।">A Galaxy A35 isn’t just one price. The 8/128 official unit, the 8/128 unofficial unit, and the 8/256 versions can all be priced differently.</span></p>
+        <p><span data-en="In Minfo, you can track the exact RAM/storage and market type you want. That way, price changes for another variant don’t get mixed in." data-bn="Minfo-তে আপনি ঠিক যে RAM/Storage আর Official/Unofficial ভ্যারিয়েন্টটা কিনতে চান সেটাই ট্র্যাক করতে পারবেন। ফলে অন্য ভ্যারিয়েন্টের দামের পরিবর্তন এর সাথে মিশবে না।">In Minfo, you can track the exact RAM/storage and market type you want. That way, price changes for another variant don’t get mixed in.</span></p>
+        <ul class="check-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-en="Track by RAM and storage" data-bn="RAM ও Storage অনুযায়ী ট্র্যাক করুন">Track by RAM and storage</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-en="Official and unofficial prices stay separate" data-bn="Official আর Unofficial দাম আলাদা থাকবে">Official and unofficial prices stay separate</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-en="Follow a whole model or one specific variant" data-bn="পুরো মডেল বা একটি নির্দিষ্ট ভ্যারিয়েন্ট ফলো করুন">Follow a whole model or one specific variant</span></li>
+        </ul>
+      </div>
+
+      <div class="variant-card" aria-label="Interactive demo of variant-level price tracking">
+        <div class="variant-card-top">
+          <div>
+            <span class="ticket-label" data-en="Now watching" data-bn="এখন ওয়াচ করছেন">Now watching</span>
+            <h3>Samsung Galaxy A35 5G</h3>
+            <p class="ticket-sub" id="variant-sub">8GB / 128GB · Official</p>
+          </div>
+          <span class="watch-pill"><svg aria-hidden="true"><use href="#i-bookmark"/></svg> <span data-en="Watched" data-bn="ওয়াচ করা">Watched</span></span>
+        </div>
+        <div class="variant-price-line">
+          <span class="variant-price" id="variant-price">৳41,999</span>
+          <span class="delta down" id="variant-delta">↓ ৳1,500 since last check</span>
+        </div>
+        <div class="variant-options" role="group" aria-label="Choose a variant">
+          <button type="button" class="variant-option is-selected" data-price="৳41,999" data-sub="8GB / 128GB · Official" data-delta="↓ ৳1,500 since last check" data-direction="down" aria-pressed="true">
+            <span class="option-dot" aria-hidden="true"></span>
+            <span class="option-text"><b>8GB / 128GB</b><small>Official</small></span>
+            <span class="option-price">৳41,999</span>
+            <span class="option-change down">↓ ৳1,500</span>
+          </button>
+          <button type="button" class="variant-option" data-price="৳36,900" data-sub="8GB / 128GB · Imported" data-delta="↓ ৳700 since last check" data-direction="down" aria-pressed="false">
+            <span class="option-dot" aria-hidden="true"></span>
+            <span class="option-text"><b>8GB / 128GB</b><small>Imported</small></span>
+            <span class="option-price">৳36,900</span>
+            <span class="option-change down">↓ ৳700</span>
+          </button>
+          <button type="button" class="variant-option" data-price="৳44,999" data-sub="8GB / 256GB · Official" data-delta="No change since last check" data-direction="flat" aria-pressed="false">
+            <span class="option-dot" aria-hidden="true"></span>
+            <span class="option-text"><b>8GB / 256GB</b><small>Official</small></span>
+            <span class="option-price">৳44,999</span>
+            <span class="option-change flat">No change</span>
+          </button>
+          <button type="button" class="variant-option" data-price="৳40,500" data-sub="8GB / 256GB · Imported" data-delta="↑ ৳300 since last check" data-direction="up" aria-pressed="false">
+            <span class="option-dot" aria-hidden="true"></span>
+            <span class="option-text"><b>8GB / 256GB</b><small>Imported</small></span>
+            <span class="option-price">৳40,500</span>
+            <span class="option-change up">↑ ৳300</span>
+          </button>
+        </div>
+        <p class="demo-note" data-en="Interactive example. Prices are illustrative, not live." data-bn="ইন্টারঅ্যাক্টিভ উদাহরণ। দাম উদাহরণমূলক, লাইভ নয়।">Interactive example. Prices are illustrative, not live.</p>
+      </div>
+    </section>
+
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <div class="section-label"><span>03</span> <span data-en="How it works" data-bn="কীভাবে কাজ করে">How it works</span></div>
+        <div class="how-intro">
+          <h2 id="how-title" data-lang-html="1" data-en="Add a phone, then let Minfo <em>check it for you.</em>" data-bn="ফোন যোগ করুন, তারপর Minfo-কে <em>চেক করতে দিন।</em>">Add a phone, then let Minfo <em>check it for you.</em></h2>
+          <p><span data-en="You pick the phones you’re interested in. Minfo checks their prices once a day and sends a notification if something changes." data-bn="আপনি যে ফোনগুলোতে আগ্রহী সেগুলো যোগ করবেন। Minfo দিনে একবার দাম চেক করবে, আর কিছু বদলালে নোটিফিকেশন দেবে।">You pick the phones you’re interested in. Minfo checks their prices once a day and sends a notification if something changes.</span></p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3 data-en="Find the phone" data-bn="ফোন খুঁজুন">Find the phone</h3>
+            <p data-en="Search by model or brand in the catalogue. If a phone isn’t listed yet, you can request it from inside the app." data-bn="ক্যাটালগে মডেল বা ব্র্যান্ড দিয়ে খুঁজুন। কোনো ফোন এখনো না থাকলে, অ্যাপের ভেতর থেকেই রিকোয়েস্ট করতে পারবেন।">Search by model or brand in the catalogue. If a phone isn’t listed yet, you can request it from inside the app.</p>
+            <div class="step-art search-art" aria-hidden="true">
+              <div class="search-box"><svg><use href="#i-search"/></svg><span>galaxy a35</span><i class="cursor"></i></div>
+              <div class="search-result"><span class="tiny-thumb"></span><span><b>Galaxy A35 5G</b><small>4 official · 2 imported</small></span><span>৳41,999</span></div>
+              <div class="search-result muted"><span class="tiny-thumb"></span><span><b>Galaxy A55 5G</b><small>2 official · 1 imported</small></span><span>৳53,999</span></div>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3 data-en="Choose the exact variant" data-bn="সঠিক ভ্যারিয়েন্ট বেছে নিন">Choose the exact variant</h3>
+            <p data-en="Select the RAM, storage, and whether it’s official or unofficial. You can add as many phones as you want to your watchlist." data-bn="RAM, Storage, আর Official নাকি Unofficial—এটা বেছে নিন। Watchlist-এ যতগুলো ফোন চান যোগ করতে পারবেন।">Select the RAM, storage, and whether it’s official or unofficial. You can add as many phones as you want to your watchlist.</p>
+            <div class="step-art chip-art" aria-hidden="true">
+              <span class="demo-chip is-on">8/128 · Official <svg><use href="#i-check"/></svg></span>
+              <span class="demo-chip">8/128 · Imported</span>
+              <span class="demo-chip is-on">12/256 · Official <svg><use href="#i-check"/></svg></span>
+              <span class="demo-chip">12/256 · Imported</span>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3 data-en="Get notified when it changes" data-bn="দাম বদলালে জানুন">Get notified when it changes</h3>
+            <p data-en="Prices are checked once every 24 hours. If a price changes, the alert shows the old price, the new price, and the difference." data-bn="প্রতি ২৪ ঘণ্টায় একবার দাম চেক করা হয়। দাম বদলালে নোটিফিকেশনে আগের দাম, নতুন দাম আর পার্থক্য দেখতে পাবেন।">Prices are checked once every 24 hours. If a price changes, the alert shows the old price, the new price, and the difference.</p>
+            <div class="step-art alert-art" aria-hidden="true">
+              <div class="mini-alert">
+                <span class="mini-alert-icon"><svg><use href="#i-arrow-down"/></svg></span>
+                <span><b>Galaxy A35 5G</b><small>8/128GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></small><em>৳43,499 → ৳41,999</em></span>
+              </div>
+              <span class="mini-alert-time"><svg><use href="#i-clock"/></svg> 11:00 AM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inside shell" id="inside" aria-labelledby="inside-title">
+      <div class="section-label"><span>04</span> <span data-en="Inside the app" data-bn="অ্যাপের ভেতরে">Inside the app</span></div>
+      <div class="inside-head">
+        <h2 id="inside-title" data-lang-html="1" data-en="What it looks like <em>in use.</em>" data-bn="ব্যবহার করার সময় <em>কেমন লাগে।</em>">What it looks like <em>in use.</em></h2>
+        <p><span data-en="The app has four main tabs: Home, Explore, Watchlist, and Profile. Most screens are built around the current price, the last change, and the last checked time." data-bn="অ্যাপে চারটি মূল ট্যাব আছে: Home, Explore, Watchlist, আর Profile। বেশিরভাগ স্ক্রিনেই বর্তমান দাম, শেষ পরিবর্তন, আর কখন শেষ চেক হয়েছে সেটা দেখা যায়।">The app has four main tabs: Home, Explore, Watchlist, and Profile. Most screens are built around the current price, the last change, and the last checked time.</span></p>
+      </div>
+
+      <div class="inside-grid">
+        <div class="phone-stage">
+          <div class="phone phone-demo" id="demo-phone" data-active-screen="watchlist">
+            <div class="phone-side phone-side-left" aria-hidden="true"></div>
+            <div class="phone-side phone-side-right" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <span class="status-icons"><i class="signal"></i><i class="wifi"></i><i class="battery"></i></span>
+              </div>
+
+              <section class="app-screen is-active" id="screen-watchlist" role="tabpanel" aria-labelledby="tab-watchlist" data-screen="watchlist" aria-label="Watchlist screen">
+                <div class="app-top">
+                  <span class="mini-brand"><img src="assets/app-icon.png" alt="" width="22" height="22"> Minfo</span>
+                  <span class="mini-icon"><svg aria-hidden="true"><use href="#i-bell"/></svg><i class="unread-dot"></i></span>
+                </div>
+                <div class="app-greeting">
+                  <span class="app-date">MONDAY, 30 NOVEMBER</span>
+                  <h2><span data-en="Good morning, Fahad" data-bn="সুপ্রভাত, ফাহাদ">Good morning, Fahad</span></h2>
+                  <p><span data-en="Prices are checked once daily at 11 AM." data-bn="প্রতিদিন সকাল ১১টায় দাম যাচাই করা হয়।">Prices are checked once daily at 11 AM.</span></p>
+                </div>
+                <div class="app-panel">
+                  <div class="panel-head">
+                    <span class="mini-label"><span data-en="Your watchlist" data-bn="আপনার ওয়াচলিস্ট">Your watchlist</span></span>
+                    <span class="see-all"><span data-en="See all" data-bn="সব দেখুন">See all</span></span>
+                  </div>
+                  <div class="watch-row">
+                    <span class="device-thumb" style="--device-a:#d7e5e2;--device-b:#6d8781;"><span class="device-body"><i class="camera-cluster"></i><b>S</b></span></span>
+                    <span class="watch-main"><strong>Galaxy A35 5G</strong><small>8/128GB · <span data-en="Official" data-bn="অফিশিয়াল">Official</span></small></span>
+                    <span class="watch-price"><strong>৳41,999</strong><span class="delta down">↓ ৳1,500</span></span>
+                  </div>
+
+                  <div class="watch-row">
+                    <span class="device-thumb" style="--device-a:#e9dfd3;--device-b:#947b64;"><span class="device-body"><i class="camera-cluster"></i><b>R</b></span></span>
+                    <span class="watch-main"><strong>Redmi Note 14 Pro</strong><small>8/256GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></small></span>
+                    <span class="watch-price"><strong>৳34,999</strong><span class="delta up">↑ ৳500</span></span>
+                  </div>
+                  <div class="watch-row">
+                    <span class="device-thumb" style="--device-a:#e7e3d8;--device-b:#7f7b61;"><span class="device-body"><i class="camera-cluster"></i><b>R</b></span></span>
+                    <span class="watch-main"><strong>Realme 13 Pro+</strong><small>12/256GB · <span data-en="Imported" data-bn="আনঅফিসিয়াল">Imported</span></small></span>
+                    <span class="watch-price"><strong>৳42,426</strong><span class="delta down">↓ ৳2,200</span></span>
+                  </div>
+                </div>
+                <div class="app-panel recent-panel">
+                  <div class="panel-head">
+                    <span class="mini-label"><span data-en="Recently viewed" data-bn="সম্প্রতি দেখা">Recently viewed</span></span>
+                    <span class="see-all"><span data-en="Browse phones" data-bn="ফোন দেখুন">Browse phones</span></span>
+                  </div>
+                  <div class="watch-row">
+                    <span class="device-thumb" style="--device-a:#e7e3d8;--device-b:#7f7b61;"><span class="device-body"><i class="camera-cluster"></i><b>R</b></span></span>
+                    <span class="watch-main"><strong>Realme 13 Pro+</strong><small>12/256GB · <span data-en="Imported" data-bn="আনঅফিসিয়াল">Imported</span></small></span>
+                    <span class="watch-price"><strong>৳42,426</strong></span>
+                  </div>
+                  <div class="watch-row">
+                    <span class="device-thumb" style="--device-a:#e6e9df;--device-b:#5f7566;"><span class="device-body"><i class="camera-cluster"></i><b>I</b></span></span>
+                    <span class="watch-main"><strong>Infinix Hot 60 Pro</strong><small>8/256GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></small></span>
+                    <span class="watch-price"><strong>৳20,999</strong></span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="app-screen" id="screen-device" role="tabpanel" aria-labelledby="tab-device" data-screen="device" aria-label="Device detail screen" hidden>
+                <div class="detail-bar">
+                  <span class="mini-icon"><svg aria-hidden="true"><use href="#i-back"/></svg></span>
+                  <strong>Galaxy A35 5G</strong>
+                  <span class="mini-icon"><svg aria-hidden="true"><use href="#i-bookmark"/></svg></span>
+                </div>
+                <div class="detail-scroll">
+                  <div class="detail-hero">
+                    <div class="device-render" aria-hidden="true">
+                      <span class="render-body"><i class="render-camera"><b></b><b></b><b></b></i><em>SAMSUNG</em></span>
+                    </div>
+                    <span class="mini-label">Samsung</span>
+                    <h3>Galaxy A35 5G</h3>
+                    <p class="detail-memory">8GB + 128GB · <span data-en="Official" data-bn="অফিসিয়াল">Official</span></p>
+                    <div class="detail-price-box">
+                      <span class="mini-label"><span data-en="Lowest official price" data-bn="সর্বনিম্ন অফিসিয়াল দাম">Lowest official price</span></span>
+                      <div><strong>৳41,999</strong><span class="delta down">↓ ৳1,500</span></div>
+                      <small><span data-en="Previous ৳43,499" data-bn="আগের দাম ৳৪৩,৪৯৯">Previous ৳43,499</span> · <span data-en="Checked today, 11:00 AM" data-bn="আজ ১১:০০টায় যাচাই">Checked today, 11:00 AM</span></small>
+                    </div>
+                    <div class="detail-pills"><span data-en="Official" data-bn="অফিশিয়াল">Official</span><span data-en="Imported" data-bn="আনঅফিসিয়াল">Imported</span><span data-en="3 offers" data-bn="৩টি অফার">3 offers</span></div>
+                  </div>
+                  <div class="history-card">
+                    <div class="panel-head"><span class="mini-label"><span data-en="Price history" data-bn="দামের ইতিহাস">Price history</span></span><span data-en="30 days" data-bn="৩০ দিন">30 days</span></div>
+                    <div class="chart-wrap">
+                      <span class="chart-max">৳45,500</span>
+                      <svg viewBox="0 0 220 74" role="img" aria-label="Thirty day stepped price chart ending at 41,999 taka">
+                        <g class="chart-grid"><path d="M0 8h220M0 30h220M0 52h220M0 74h220"/></g>
+                        <path class="chart-area" d="M0 18h24v6h28v-10h26v18h30v4h24v-14h26v16h30v-12h32v10h30v-4h20v14H0Z"/>
+                        <path class="chart-line" d="M0 18h24v6h28v-10h26v18h30v4h24v-14h26v16h30v-12h32v10h30v-4h20"/>
+                        <circle class="chart-dot" cx="220" cy="32" r="3.6"/>
+                      </svg>
+                      <span class="chart-min">৳40,999</span>
+                    </div>
+                    <div class="chart-labels"><span data-en="30 days ago" data-bn="৩০ দিন আগে">30 days ago</span><span data-en="Today" data-bn="আজ">Today</span></div>
+                  </div>
+                  <div class="offer-card">
+                    <div class="offer-head"><span class="mini-label"><span data-en="Official offers" data-bn="অফিসিয়াল অফার">Official offers</span></span><span data-en="2 shops" data-bn="২টি দোকান">2 shops</span></div>
+                    <div class="offer-row"><span>Star Tech</span><span>৳41,999 <em class="delta down">↓</em></span></div>
+                    <div class="offer-row"><span>Ryans</span><span>৳42,500</span></div>
+                    <div class="offer-head imported"><span class="mini-label"><span data-en="Imported offers" data-bn="আনঅফিসিয়াল অফার">Imported offers</span></span><span data-en="1 shop" data-bn="১টি দোকান">1 shop</span></div>
+                    <div class="offer-row"><span>KRY International</span><span>৳36,900 <em class="delta down">↓</em></span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="app-screen" id="screen-alert" role="tabpanel" aria-labelledby="tab-alert" data-screen="alert" aria-label="Notification screen" hidden>
+                <div class="detail-bar">
+                  <span class="mini-icon"><svg aria-hidden="true"><use href="#i-back"/></svg></span>
+                  <strong><span data-en="Notifications" data-bn="নোটিফিকেশন">Notifications</span></strong>
+                  <span class="mini-icon"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                </div>
+                <div class="alert-screen-body">
+                  <div class="notify-hero">
+                    <span class="notify-time" data-en="TODAY, 11:00 AM" data-bn="আজ, ১১:০০ AM">TODAY, 11:00 AM</span>
+                    <h3><span data-en="Two changes since yesterday." data-bn="গতকালের পর দুটি পরিবর্তন।">Two changes since yesterday.</span></h3>
+                    <p><span data-en="Only the phones you chose to hear about." data-bn="শুধু আপনার বেছে নেওয়া ফোনগুলোর খবর।">Only the phones you chose to hear about.</span></p>
+                  </div>
+                  <div class="notification-card">
+                    <span class="notify-icon down"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+                    <span class="notify-main"><span class="notify-kicker" data-en="Price drop" data-bn="দাম কমেছে">Price drop</span><strong>Galaxy A35 5G</strong><small>8/128GB · <span data-en="Official" data-bn="অফিশিয়াল">Official</span></small><em><b>৳43,499</b> → <b>৳41,999</b></em></span>
+                    <span class="unread-dot"></span>
+                  </div>
+                  <div class="notification-card">
+                    <span class="notify-icon up"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+                    <span class="notify-main"><span class="notify-kicker" data-en="Price increase" data-bn="দাম বেড়েছে">Price increase</span><strong>Redmi Note 14 Pro</strong><small>8/256GB · <span data-en="Official" data-bn="অফিশিয়াল">Official</span></small><em><b>৳34,499</b> → <b>৳34,999</b></em></span>
+                  </div>
+                </div>
+              </section>
+
+              <nav class="app-nav demo-nav" aria-hidden="true">
+                <span class="active"><svg><use href="#i-home"/></svg><span data-en="Home" data-bn="হোম">Home</span></span>
+                <span><svg><use href="#i-search"/></svg><span data-en="Explore" data-bn="খুঁজুন">Explore</span></span>
+                <span><svg><use href="#i-heart"/></svg><span data-en="Watchlist" data-bn="ওয়াচলিস্ট">Watchlist</span></span>
+                <span><svg><use href="#i-user"/></svg><span data-en="Profile" data-bn="প্রোফাইল">Profile</span></span>
+              </nav>
+            </div>
+          </div>
+          <p class="demo-note phone-demo-note" data-en="Interactive app preview. Demo prices are illustrative." data-bn="ইন্টারঅ্যাক্টিভ অ্যাপ প্রিভিউ। ডেমো দাম উদাহরণমূলক।">Interactive app preview. Demo prices are illustrative.</p>
+        </div>
+
+        <div class="inside-controls">
+          <div class="screen-tabs" role="tablist" aria-label="App screens">
+            <button class="screen-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="screen-watchlist" id="tab-watchlist" data-target="watchlist">
+              <span class="tab-num">01</span>
+              <span><b data-en="Watchlist" data-bn="ওয়াচলিস্ট">Watchlist</b><small data-en="The phones you’re keeping an eye on, with the current price and the latest change." data-bn="যে ফোনগুলো নজরে রাখছেন, সেগুলোর বর্তমান দাম আর শেষ পরিবর্তন একসাথে দেখবেন।">The phones you’re keeping an eye on, with the current price and the latest change.</small></span>
+              <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-device" id="tab-device" data-target="device">
+              <span class="tab-num">02</span>
+              <span><b data-en="Price detail" data-bn="দামের বিস্তারিত">Price detail</b><small data-en="See the lowest price, last check time, 30-day history, and offers by market." data-bn="সর্বনিম্ন দাম, শেষ চেকের সময়, ৩০ দিনের ইতিহাস, আর বাজার অনুযায়ী অফার দেখুন।">See the lowest price, last check time, 30-day history, and offers by market.</small></span>
+              <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="screen-tab" type="button" role="tab" aria-selected="false" aria-controls="screen-alert" id="tab-alert" data-target="alert">
+              <span class="tab-num">03</span>
+              <span><b data-en="Alerts" data-bn="সতর্কতা">Alerts</b><small data-en="Get notified when a price drops or goes up. You can also see when the last check happened." data-bn="দাম কমলে বা বাড়লে নোটিফিকেশন পাবেন। শেষ চেক কখন হয়েছে সেটাও দেখতে পারবেন।">Get notified when a price drops or goes up. You can also see when the last check happened.</small></span>
+              <svg aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+          <div class="demo-toolbar">
+            <div class="segmented" role="group" aria-label="Preview language">
+              <button type="button" class="is-active" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-lang="bn" aria-pressed="false" lang="bn">বাংলা</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Preview theme">
+              <button type="button" class="is-active" data-theme="light" aria-pressed="true">Light</button>
+              <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <p class="toolbar-note"><span data-en="Switch language or theme. The app follows the Android system setting by default." data-bn="ভাষা বা থিম বদলান। অ্যাপ ডিফল্টভাবে অ্যান্ড্রয়েড সিস্টেম সেটিং অনুসরণ করে।">Switch language or theme. The app follows the Android system setting by default.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section detail-section shell" aria-labelledby="detail-title">
+      <div class="section-label"><span>05</span> <span data-en="What you can check" data-bn="যা যা দেখতে পারবেন">What you can check</span></div>
+      <div class="detail-intro">
+        <h2 id="detail-title" data-lang-html="1" data-en="The details that matter when <em>you’re comparing prices.</em>" data-bn="দাম তুলনা করার সময় <em>যে তথ্যগুলো কাজে লাগে।</em>">The details that matter when <em>you’re comparing prices.</em></h2>
+        <p><span data-en="Minfo focuses on price tracking. You can compare official and unofficial offers, check recent price history, and see when a price was last updated." data-bn="Minfo মূলত প্রাইস ট্র্যাকিং নিয়ে কাজ করে। Official আর Unofficial অফার তুলনা করতে পারবেন, সাম্প্রতিক দামের ইতিহাস দেখতে পারবেন, আর দাম কখন শেষ আপডেট হয়েছে সেটাও জানবেন।">Minfo focuses on price tracking. You can compare official and unofficial offers, check recent price history, and see when a price was last updated.</span></p>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <span class="feature-num">01</span>
+          <h3 data-lang-html="1" data-en="Official and unofficial prices, <em>shown separately.</em>" data-bn="Official আর Unofficial দাম, <em>আলাদাভাবে দেখানো হয়।</em>">Official and unofficial prices, <em>shown separately.</em></h3>
+          <p><span data-en="Official and unofficial units usually have different prices and warranty terms. Minfo shows them separately so you can compare the actual difference." data-bn="Official আর Unofficial ইউনিটের দাম আর ওয়ারেন্টি সাধারণত এক হয় না। Minfo দুটো আলাদাভাবে দেখায়, যাতে আসল পার্থক্যটা বুঝতে সহজ হয়।">Official and unofficial units usually have different prices and warranty terms. Minfo shows them separately so you can compare the actual difference.</span></p>
+          <p class="feature-note"><span data-en="Which one is worth it depends on the price gap and how much you care about warranty." data-bn="কোনটা আপনার জন্য ঠিক হবে, সেটা দামের পার্থক্য আর ওয়ারেন্টি আপনার কাছে কতটা গুরুত্বপূর্ণ—তার উপর নির্ভর করে।">Which one is worth it depends on the price gap and how much you care about warranty.</span></p>
+        </div>
+        <div class="feature-visual split-visual">
+          <div class="split-head"><span data-en="Same model · same 8/128GB" data-bn="একই মডেল · একই ৮/১২৮GB">Same model · same 8/128GB</span><span class="demo-note" data-en="Illustrative" data-bn="উদাহরণমূলক">Illustrative</span></div>
+          <div class="split-row official">
+            <span class="split-market"><b>Official</b><small>Brand channel</small></span>
+            <strong>৳41,999</strong>
+            <span class="delta down">↓ ৳1,500</span>
+          </div>
+          <div class="split-gap"><span aria-hidden="true"></span><em data-en="৳5,099 gap" data-bn="৳৫,০৯৯ পার্থক্য">৳5,099 gap</em><span aria-hidden="true"></span></div>
+          <div class="split-row imported">
+            <span class="split-market"><b>Imported</b><small>Grey market</small></span>
+            <strong>৳36,900</strong>
+            <span class="delta down">↓ ৳700</span>
+          </div>
+          <p class="visual-caption" data-en="Official and unofficial prices are tracked separately." data-bn="Official আর Unofficial দাম আলাদাভাবে ট্র্যাক করা হয়।">Official and unofficial prices are tracked separately.</p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-copy">
+          <span class="feature-num">02</span>
+          <h3 data-lang-html="1" data-en="30 days of price history." data-bn="৩০ দিনের দামের ইতিহাস।">30 days of price history.</h3>
+          <p><span data-en="A discount only makes sense when you know the recent price. Minfo keeps up to 30 days of history so you can see whether today’s price is lower, higher, or about the same as before." data-bn="সাম্প্রতিক দাম না জানলে ডিসকাউন্ট দেখে বোঝা কঠিন। Minfo সর্বোচ্চ ৩০ দিনের ইতিহাস রাখে, যাতে বোঝা যায় আজকের দাম আগে থেকে কম, বেশি, নাকি প্রায় একই।">A discount only makes sense when you know the recent price. Minfo keeps up to 30 days of history so you can see whether today’s price is lower, higher, or about the same as before.</span></p>
+          <p class="feature-note"><span data-en="The history shows the lowest successful daily price for that model." data-bn="ইতিহাসে ওই মডেলের প্রতিদিনের সর্বনিম্ন সফল দাম দেখানো হয়।">The history shows the lowest successful daily price for that model.</span></p>
+        </div>
+        <div class="feature-visual chart-visual">
+          <div class="chart-visual-head">
+            <div><span class="mini-label">Galaxy A35 5G</span><strong>৳41,999</strong></div>
+            <span class="delta down" data-en="↓ 3.4% this month" data-bn="↓ এই মাসে ৩.৪%">↓ 3.4% this month</span>
+          </div>
+          <div class="big-chart">
+            <span class="big-chart-y high">৳45,500</span>
+            <span class="big-chart-y low">৳40,999</span>
+            <svg viewBox="0 0 460 170" role="img" aria-label="Stepped 30-day price chart for Galaxy A35 5G moving between 40,999 and 45,500 taka and ending at 41,999">
+              <g class="chart-grid"><path d="M0 10h460M0 50h460M0 90h460M0 130h460M0 170h460"/></g>
+              <path class="chart-area" d="M0 38h48v18h58v-20h52v40h64v8h50v-30h54v34h62v-26h42v18h30v-20h40v30H0Z"/>
+              <path class="chart-line" d="M0 38h48v18h58v-20h52v40h64v8h50v-30h54v34h62v-26h42v18h30v-20h40"/>
+              <circle class="chart-dot" cx="460" cy="98" r="5"/>
+            </svg>
+            <div class="chart-labels"><span data-en="30 days ago" data-bn="৩০ দিন আগে">30 days ago</span><span data-en="Today · 11:00 AM" data-bn="আজ · ১১:০০ AM">Today · 11:00 AM</span></div>
+          </div>
+          <div class="chart-stats"><span><b data-en="Low" data-bn="সর্বনিম্ন">Low</b> ৳40,999</span><span><b data-en="High" data-bn="সর্বোচ্চ">High</b> ৳45,500</span><span><b data-en="Checks" data-bn="চেক">Checks</b> 24</span></div>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <span class="feature-num">03</span>
+          <h3 data-lang-html="1" data-en="If a check fails, <em>the old price is marked clearly.</em>" data-bn="চেক ব্যর্থ হলে, <em>পুরোনো দাম স্পষ্টভাবে দেখানো হয়।</em>">If a check fails, <em>the old price is marked clearly.</em></h3>
+          <p><span data-en="Sometimes a shop page can’t be checked. When that happens, Minfo keeps the last recorded price, shows when it was last checked, and marks it as potentially outdated." data-bn="কখনো কোনো দোকানের পেজ চেক করা যায় না। তখন Minfo শেষ রেকর্ড করা দামটাই রাখে, শেষ কবে চেক হয়েছে দেখায়, এবং সেটা সম্ভাব্য পুরোনো হিসেবে চিহ্নিত করে।">Sometimes a shop page can’t be checked. When that happens, Minfo keeps the last recorded price, shows when it was last checked, and marks it as potentially outdated.</span></p>
+          <p class="feature-note"><span data-en="An old price is better than a wrong one, as long as it’s clearly labelled." data-bn="পুরোনো দাম ভুল দামের চেয়ে ভালো, যতক্ষণ সেটা স্পষ্টভাবে লেখা থাকে।">An old price is better than a wrong one, as long as it’s clearly labelled.</span></p>
+        </div>
+        <div class="feature-visual stale-visual">
+          <div class="stale-banner"><svg aria-hidden="true"><use href="#i-alert"/></svg><span><b data-en="Potentially outdated" data-bn="সম্ভবত পুরোনো">Potentially outdated</b><small data-en="The latest check failed. The last recorded price is retained." data-bn="সর্বশেষ চেক ব্যর্থ হয়েছে। শেষ রেকর্ড করা দাম রাখা হয়েছে।">The latest check failed. The last recorded price is retained.</small></span></div>
+          <div class="stale-price"><span class="mini-label" data-en="Last recorded price" data-bn="শেষ রেকর্ড করা দাম">Last recorded price</span><strong>৳42,426</strong><small data-en="Last checked yesterday, 11:00 AM" data-bn="গতকাল ১১:০০ AM-এ শেষ চেক">Last checked yesterday, 11:00 AM</small></div>
+          <div class="stale-row"><span>Star Tech</span><span>৳42,426 <em data-en="last seen" data-bn="শেষ দেখা">last seen</em></span></div>
+          <div class="stale-row"><span>Ryans</span><span>৳43,299 <em data-en="last seen" data-bn="শেষ দেখা">last seen</em></span></div>
+          <p class="visual-caption" data-en="The last checked time stays visible." data-bn="শেষ কবে চেক হয়েছে সেটা দেখা যায়।">The last checked time stays visible.</p>
+        </div>
+      </div>
+
+      <div class="feature-row reverse">
+        <div class="feature-copy">
+          <span class="feature-num">04</span>
+          <h3 data-lang-html="1" data-en="Alerts for price drops <em>and price increases.</em>" data-bn="দাম কমলে এবং বাড়লে, <em>দুটোর জন্যই সতর্কতা।</em>">Alerts for price drops <em>and price increases.</em></h3>
+          <p><span data-en="Phone prices don’t only go down. They can go up too, especially when costs or duties change. Minfo can notify you in both cases, so you have the information before you decide." data-bn="ফোনের দাম শুধু কমে না, অনেক সময় বাড়েও—বিশেষ করে খরচ বা শুল্ক বদলালে। Minfo দুই ক্ষেত্রেই নোটিফিকেশন দিতে পারে, যাতে সিদ্ধান্ত নেওয়ার আগে তথ্যটা হাতে থাকে।">Phone prices don’t only go down. They can go up too, especially when costs or duties change. Minfo can notify you in both cases, so you have the information before you decide.</span></p>
+          <p class="feature-note"><span data-en="You can turn alerts off for any phone when you no longer need them." data-bn="কোনো ফোনের আপডেট দরকার না হলে সেই ফোনের সতর্কতা বন্ধ করে দিতে পারবেন।">You can turn alerts off for any phone when you no longer need them.</span></p>
+        </div>
+        <div class="feature-visual alerts-visual">
+          <div class="alert-stack-card">
+            <span class="notify-icon down"><svg aria-hidden="true"><use href="#i-arrow-down"/></svg></span>
+            <span><span class="notify-kicker" data-en="Price drop" data-bn="দাম কমেছে">Price drop</span><b>Galaxy A35 5G</b><small data-en="Down ৳1,500 to ৳41,999" data-bn="৳১,৫০০ কমে ৳৪১,৯৯৯">Down ৳1,500 to ৳41,999</small></span>
+            <time>11:00 AM</time>
+          </div>
+          <div class="alert-stack-card">
+            <span class="notify-icon up"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+            <span><span class="notify-kicker" data-en="Price increase" data-bn="দাম বেড়েছে">Price increase</span><b>Redmi Note 14 Pro</b><small data-en="Up ৳500 to ৳34,999" data-bn="৳৫০০ বেড়ে ৳৩৪,৯৯৯">Up ৳500 to ৳34,999</small></span>
+            <time>11:00 AM</time>
+          </div>
+          <div class="alert-stack-card quiet">
+            <span class="notify-icon flat"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span><span class="notify-kicker" data-en="No change" data-bn="পরিবর্তন নেই">No change</span><b data-en="3 other phones checked" data-bn="আরও ৩টি ফোন চেক করা হয়েছে">3 other phones checked</b><small data-en="No alert sent. Nothing to do." data-bn="কোনো সতর্কতা পাঠানো হয়নি। কিছু করার নেই।">No alert sent. Nothing to do.</small></span>
+            <time>11:00 AM</time>
+          </div>
+          <p class="visual-caption" data-en="After each daily check, you can see what changed and what didn’t." data-bn="প্রতিদিনের চেকের পরে কী বদলেছে আর কী বদলায়নি, দুটোই দেখা যায়।">After each daily check, you can see what changed and what didn’t.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-label light"><span>06</span> <span data-en="How prices are checked" data-bn="দাম কীভাবে চেক হয়">How prices are checked</span></div>
+        <div class="method-grid">
+          <div class="method-copy">
+            <h2 id="method-title" data-lang-html="1" data-en="Checked once a day, <em>the same way for everyone.</em>" data-bn="দিনে একবার চেক হয়, <em>সবার জন্য একইভাবে।</em>">Checked once a day, <em>the same way for everyone.</em></h2>
+            <p><span data-en="If many people are watching the same model, RAM/storage, and market type, Minfo doesn’t check it separately for each person. It runs one shared check for that exact variant." data-bn="অনেক মানুষ একই মডেল, RAM/Storage আর বাজার টাইপ ওয়াচ করলে, Minfo সবার জন্য আলাদাভাবে চেক করে না। ওই নির্দিষ্ট ভ্যারিয়েন্টের জন্য একটি শেয়ার্ড চেক চলে।">If many people are watching the same model, RAM/storage, and market type, Minfo doesn’t check it separately for each person. It runs one shared check for that exact variant.</span></p>
+            <p><span data-en="That keeps the results consistent and helps keep the app free." data-bn="এতে ফলাফল একই থাকে, আর অ্যাপটা ফ্রি রাখা সহজ হয়।">That keeps the results consistent and helps keep the app free.</span></p>
+            <div class="method-caveat">
+              <svg aria-hidden="true"><use href="#i-clock"/></svg>
+              <p><span data-lang-html="1" data-en="<b>Once every 24 hours.</b> Minfo isn’t a real-time price tracker. It’s meant for checking daily changes before you buy." data-bn="<b>প্রতি ২৪ ঘণ্টায় একবার।</b> Minfo রিয়েল-টাইম প্রাইস ট্র্যাকার নয়। কেনার আগে দৈনিক পরিবর্তন বোঝার জন্য এটা বানানো।"><b>Once every 24 hours.</b> Minfo isn’t a real-time price tracker. It’s meant for checking daily changes before you buy.</span></p>
+            </div>
+          </div>
+          <div class="method-timeline" aria-label="Daily price check sequence">
+            <div class="timeline-step">
+              <span class="timeline-time">11:00</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div><b data-en="The check runs" data-bn="চেক চলে">The check runs</b><p data-en="One provider lookup per model, matched to RAM, storage, and market." data-bn="প্রতি মডেলে একটি প্রোভাইডার লুকআপ, RAM, স্টোরেজ ও বাজার মিলিয়ে।">One provider lookup per model, matched to RAM, storage, and market.</p></div>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-time">11:01</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div><b data-en="Prices are compared" data-bn="দাম তুলনা হয়">Prices are compared</b><p data-en="Today’s offer is set against the last recorded price for the same variant." data-bn="আজকের অফার একই ভ্যারিয়েন্টের শেষ রেকর্ড করা দামের সাথে তুলনা হয়।">Today’s offer is set against the last recorded price for the same variant.</p></div>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-time">11:02</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div><b data-en="History is saved" data-bn="ইতিহাস সেভ হয়">History is saved</b><p data-en="One point per day. Anything older than 30 days rolls off." data-bn="প্রতিদিন একটি পয়েন্ট। ৩০ দিনের বেশি পুরোনো ডেটা সরিয়ে ফেলা হয়।">One point per day. Anything older than 30 days rolls off.</p></div>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-time">11:03</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div><b data-en="Alerts go out" data-bn="সতর্কতা যায়">Alerts go out</b><p data-en="Only to watchers who left alerts on for that phone. Drops and increases both count." data-bn="শুধু যারা সেই ফোনের সতর্কতা চালু রেখেছেন তাদের কাছে। দাম কমা ও বাড়া—দুটোই গণ্য।">Only to watchers who left alerts on for that phone. Drops and increases both count.</p></div>
+            </div>
+            <div class="method-foot"><span class="status-dot"></span> <span data-en="Shared daily data · 30-day retention · Last-checked time on every offer" data-bn="শেয়ার্ড দৈনিক ডেটা · ৩০ দিনের ইতিহাস · প্রতিটি অফারে শেষ চেকের সময়">Shared daily data · 30-day retention · Last-checked time on every offer</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scenarios shell" aria-labelledby="scenarios-title">
+      <div class="section-label"><span>07</span> <span data-en="When it’s useful" data-bn="কখন কাজে লাগে">When it’s useful</span></div>
+      <div class="scenarios-head">
+        <h2 id="scenarios-title" data-lang-html="1" data-en="Useful if you’re comparing a few phones <em>before buying.</em>" data-bn="কেনার আগে কয়েকটা ফোন তুলনা করলে <em>কাজে লাগবে।</em>">Useful if you’re comparing a few phones <em>before buying.</em></h2>
+        <p><span data-en="Minfo is mainly for people who want to watch prices for a bit before deciding which phone to buy." data-bn="Minfo মূলত তাদের জন্য, যারা ফোন কেনার সিদ্ধান্ত নেওয়ার আগে কিছুদিন দামটা দেখেতে চান।">Minfo is mainly for people who want to watch prices for a bit before deciding which phone to buy.</span></p>
+      </div>
+      <div class="scenario-grid">
+        <article class="scenario">
+          <span class="scenario-tag">৳20,000–30,000</span>
+          <h3 data-en="Comparing a few models" data-bn="কয়েকটা মডেল তুলনা করছেন">Comparing a few models</h3>
+          <p data-en="If you’re choosing between a few phones in the same budget, you can watch them all and see which one actually drops in price." data-bn="একই বাজেটে কয়েকটা ফোনের মধ্যে দোলাচ্ছেন? সবগুলো Watchlist-এ রাখুন, দেখুন কোনটার দাম সত্যিই কমছে।">If you’re choosing between a few phones in the same budget, you can watch them all and see which one actually drops in price.</p>
+          <span class="scenario-action" data-en="Watch the models you’re considering" data-bn="যে মডেলগুলো ভাবছেন সেগুলো ওয়াচ করুন">Watch the models you’re considering</span>
+        </article>
+        <article class="scenario">
+          <span class="scenario-tag" data-en="Official vs unofficial" data-bn="Official বনাম Unofficial">Official vs unofficial</span>
+          <h3 data-en="Checking both markets" data-bn="দুই বাজারই দেখছেন">Checking both markets</h3>
+          <p data-en="If you’re deciding between official and unofficial, you can keep both in your watchlist and compare the price difference over time." data-bn="Official নেবেন নাকি Unofficial ভাবছেন? দুটোই Watchlist-এ রেখে সময়ের সাথে দামের পার্থক্যটা দেখুন।">If you’re deciding between official and unofficial, you can keep both in your watchlist and compare the price difference over time.</p>
+          <span class="scenario-action" data-en="Compare official and unofficial prices" data-bn="Official ও Unofficial দাম তুলনা করুন">Compare official and unofficial prices</span>
+        </article>
+        <article class="scenario">
+          <span class="scenario-tag" data-en="Waiting for the right time" data-bn="ভালো সময়ের অপেক্ষা">Waiting for the right time</span>
+          <h3 data-en="Waiting before upgrading" data-bn="আপগ্রেডের আগে অপেক্ষা করছেন">Waiting before upgrading</h3>
+          <p data-en="If you’re not buying immediately, you can follow a phone for a few weeks and see how its price usually moves." data-bn="এখনই কিনবেন না? কয়েক সপ্তাহ ফোনটা ফলো করুন, দেখুন দাম সাধারণত কীভাবে ওঠানামা করে।">If you’re not buying immediately, you can follow a phone for a few weeks and see how its price usually moves.</p>
+          <span class="scenario-action" data-en="Use 30-day history before buying" data-bn="কেনার আগে ৩০ দিনের ইতিহাস দেখুন">Use 30-day history before buying</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="free-section shell" aria-labelledby="free-title">
+      <div class="free-mark" aria-hidden="true">
+        <span>৳</span><b>0</b>
+      </div>
+      <div class="free-copy">
+        <div class="section-label"><span>08</span> <span data-en="Price and access" data-bn="দাম ও অ্যাক্সেস">Price and access</span></div>
+        <h2 id="free-title" data-lang-html="1" data-en="Free to use, <em>with no ads.</em>" data-bn="ব্যবহার করা ফ্রি, <em>কোনো বিজ্ঞাপন নেই।</em>">Free to use, <em>with no ads.</em></h2>
+        <p><span data-en="Minfo is free and doesn’t show ads. There’s no premium tier, no promoted shops, and no watchlist limit. You can sign in with Google or email to keep your watchlist synced across devices." data-bn="Minfo ফ্রি, আর এতে বিজ্ঞাপন নেই। কোনো প্রিমিয়াম টিয়ার নেই, কোনো প্রমোটেড দোকান নেই, Watchlist-এরও কোনো সীমা নেই। Google বা ইমেইল দিয়ে সাইন ইন করলে একাধিক ডিভাইসে Watchlist সিঙ্ক থাকবে।">Minfo is free and doesn’t show ads. There’s no premium tier, no promoted shops, and no watchlist limit. You can sign in with Google or email to keep your watchlist synced across devices.</span></p>
+        <div class="free-facts">
+          <span data-en="Unlimited watchlist" data-bn="সীমাহীন ওয়াচলিস্ট">Unlimited watchlist</span>
+          <span data-en="English &amp; Bangla" data-bn="English ও বাংলা" data-lang-html="1">English &amp; Bangla</span>
+          <span data-en="Light &amp; dark" data-bn="লাইট ও ডার্ক" data-lang-html="1">Light &amp; dark</span>
+          <span data-en="Offline cache" data-bn="অফলাইন ক্যাশ">Offline cache</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section questions shell" id="questions" aria-labelledby="questions-title">
+      <div class="questions-grid">
+        <div class="questions-head">
+          <div class="section-label"><span>09</span> <span data-en="Common questions" data-bn="সাধারণ প্রশ্ন">Common questions</span></div>
+          <h2 id="questions-title" data-lang-html="1" data-en="A few things you might <em>want to know.</em>" data-bn="কিছু বিষয় যা আগে <em>জেনে রাখা ভালো।</em>">A few things you might <em>want to know.</em></h2>
+          <p><span data-en="Some details about how Minfo works, including what it does and what it doesn’t do yet." data-bn="Minfo কীভাবে কাজ করে, কী করে আর এখনো কী করে না—সেগুলো নিয়ে কিছু সাধারণ প্রশ্ন।">Some details about how Minfo works, including what it does and what it doesn’t do yet.</span></p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary><span data-en="Is Minfo free?" data-bn="Minfo কি ফ্রি?">Is Minfo free?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Yes. Minfo is free and has no ads. There’s no premium plan, no watchlist limit, and no promoted offers." data-bn="হ্যাঁ। Minfo ফ্রি, আর এতে কোনো বিজ্ঞাপন নেই। কোনো প্রিমিয়াম প্ল্যান নেই, Watchlist-এর সীমা নেই, আর কোনো প্রমোটেড অফারও নেই।">Yes. Minfo is free and has no ads. There’s no premium plan, no watchlist limit, and no promoted offers.</p>
+          </details>
+          <details>
+            <summary><span data-en="How often are prices checked?" data-bn="দাম কত ঘন ঘন চেক করা হয়?">How often are prices checked?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Once every 24 hours. Each exact model, variant, and market combination is checked on a shared schedule. It’s not real-time, and every offer shows when it was last checked." data-bn="প্রতি ২৪ ঘণ্টায় একবার। প্রতিটি নির্দিষ্ট মডেল, ভ্যারিয়েন্ট আর বাজার কম্বিনেশন একটি শেয়ার্ড সময়সূচি অনুযায়ী চেক হয়। এটা রিয়েল-টাইম নয়, আর প্রতিটি অফারে শেষ কবে চেক হয়েছে সেটা দেখানো থাকে।">Once every 24 hours. Each exact model, variant, and market combination is checked on a shared schedule. It’s not real-time, and every offer shows when it was last checked.</p>
+          </details>
+          <details>
+            <summary><span data-en="What does “official” and “imported” mean?" data-bn="“অফিসিয়াল” এবং “আনঅফিসিয়াল/ইম্পোর্টেড” মানে কী?">What does “official” and “imported” mean?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Official stock comes through the brand’s authorised channel in Bangladesh. Unofficial or imported stock comes through other channels. It can be cheaper, but warranty and paperwork may be different. Minfo shows these prices separately." data-bn="Official স্টক বাংলাদেশে ব্র্যান্ডের অনুমোদিত চ্যানেল হয়ে আসে। Unofficial বা imported স্টক অন্য চ্যানেলে আসে। অনেক সময় দাম কম থাকে, তবে ওয়ারেন্টি বা কাগজপত্র আলাদা হতে পারে। Minfo এই দুই ধরনের দাম আলাদা করে দেখায়।">Official stock comes through the brand’s authorised channel in Bangladesh. Unofficial or imported stock comes through other channels. It can be cheaper, but warranty and paperwork may be different. Minfo shows these prices separately.</p>
+          </details>
+          <details>
+            <summary><span data-en="Can I track an exact RAM and storage variant?" data-bn="আমি কি নির্দিষ্ট RAM ও স্টোরেজ ভ্যারিয়েন্ট ট্র্যাক করতে পারি?">Can I track an exact RAM and storage variant?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Yes. You can watch a whole model, or a specific RAM/storage and market combination. Alerts follow the variant you chose." data-bn="হ্যাঁ। পুরো মডেল চাইলে সেটাও ওয়াচ করতে পারবেন, আবার নির্দিষ্ট RAM/Storage আর Official/Unofficial কম্বিনেশনও বেছে নিতে পারবেন। নোটিফিকেশন আসবে আপনার বেছে নেওয়া ভ্যারিয়েন্ট অনুযায়ী।">Yes. You can watch a whole model, or a specific RAM/storage and market combination. Alerts follow the variant you chose.</p>
+          </details>
+          <details>
+            <summary><span data-en="Does Minfo alert me when a price goes up?" data-bn="দাম বাড়লেও Minfo সতর্ক করে?">Does Minfo alert me when a price goes up?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Yes. Prices can go up as well as down. Minfo can notify you about both, and you can turn alerts off for a specific phone any time." data-bn="হ্যাঁ। দাম কমতেও পারে, আবার বাড়তেও পারে। Minfo দুই ক্ষেত্রেই নোটিফিকেশন দিতে পারে। চাইলে যেকোনো ফোনের জন্য আলাদাভাবে সতর্কতা বন্ধও করতে পারবেন।">Yes. Prices can go up as well as down. Minfo can notify you about both, and you can turn alerts off for a specific phone any time.</p>
+          </details>
+          <details>
+            <summary><span data-en="What happens when a shop page fails?" data-bn="দোকানের পেজ ব্যর্থ হলে কী হয়?">What happens when a shop page fails?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Minfo keeps the last recorded price, shows when it was last checked, and marks it as potentially outdated. It won’t treat an old price as a freshly verified one." data-bn="Minfo শেষ রেকর্ড করা দাম রেখে দেয়, শেষ কবে চেক হয়েছে দেখায়, আর সেটাকে সম্ভাব্য পুরোনো হিসেবে চিহ্নিত করে। পুরোনো দামকে নতুন যাচাইকৃত দাম হিসেবে দেখানো হয় না।">Minfo keeps the last recorded price, shows when it was last checked, and marks it as potentially outdated. It won’t treat an old price as a freshly verified one.</p>
+          </details>
+          <details>
+            <summary><span data-en="How much price history is kept?" data-bn="কত দিনের দামের ইতিহাস রাখা হয়?">How much price history is kept?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Minfo keeps up to 30 days of price history. Older records are removed automatically." data-bn="Minfo সর্বোচ্চ ৩০ দিনের দামের ইতিহাস রাখে। এর বেশি পুরোনো রেকর্ড স্বয়ংক্রিয়ভাবে মুছে যায়।">Minfo keeps up to 30 days of price history. Older records are removed automatically.</p>
+          </details>
+          <details>
+            <summary><span data-en="Can I use Minfo offline?" data-bn="আমি কি Minfo অফলাইনে ব্যবহার করতে পারি?">Can I use Minfo offline?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Phones, specs, prices, and history that were loaded before can still be viewed offline. You’ll need an internet connection for fresh prices and notifications." data-bn="আগে লোড করা ফোন, স্পেক, দাম আর ইতিহাস অফলাইনেও দেখা যাবে। নতুন দাম আর নোটিফিকেশনের জন্য ইন্টারনেট লাগবে।">Phones, specs, prices, and history that were loaded before can still be viewed offline. You’ll need an internet connection for fresh prices and notifications.</p>
+          </details>
+          <details>
+            <summary><span data-en="Is Minfo available to download now?" data-bn="Minfo এখন কি ডাউনলোড করা যায়?">Is Minfo available to download now?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <p data-lang-html="1" data-en="Minfo is currently in Android testing. You can get it from &lt;a href=&quot;https://t.me/AndroidFlashVerse&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Telegram (AndroidFlashVerse)&lt;/a&gt;. Scheduled production price checks are not live yet." data-bn="Minfo এখন অ্যান্ড্রয়েড টেস্টিংয়ে আছে। &lt;a href=&quot;https://t.me/AndroidFlashVerse&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Telegram (AndroidFlashVerse)&lt;/a&gt; থেকে ডাউনলোড করতে পারবেন। নির্ধারিত প্রোডাকশন প্রাইস চেক এখনো চালু হয়নি।">Minfo is currently in Android testing. You can get it from <a href="https://t.me/AndroidFlashVerse" target="_blank" rel="noopener">Telegram (AndroidFlashVerse)</a>. Scheduled production price checks are not live yet.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="shell final-cta-inner">
+        <div class="final-copy">
+          <p class="kicker light"><span class="pulse" aria-hidden="true"></span> <span data-en="In testing on Android" data-bn="অ্যান্ড্রয়েডে টেস্টিংয়ে">In testing on Android</span></p>
+          <h2 id="cta-title" data-lang-html="1" data-en="Check the price first, <em>then decide.</em>" data-bn="আগে দামটা দেখে নিন, <em>তারপর সিদ্ধান্ত নিন।</em>">Check the price first, <em>then decide.</em></h2>
+          <p><span data-en="Minfo tracks Android phone prices in Bangladesh and lets you know when they change. It’s free, ad-free, and currently in Android testing." data-bn="Minfo বাংলাদেশের অ্যান্ড্রয়েড ফোনের দাম ট্র্যাক করে এবং দাম বদলালে জানায়। এটা ফ্রি, বিজ্ঞাপনমুক্ত, এবং এখন অ্যান্ড্রয়েড টেস্টিংয়ে আছে।">Minfo tracks Android phone prices in Bangladesh and lets you know when they change. It’s free, ad-free, and currently in Android testing.</span></p>
+          <div class="final-actions">
+            <a class="btn btn-light" href="https://t.me/AndroidFlashVerse" target="_blank" rel="noopener"><svg class="btn-icon" aria-hidden="true"><use href="#i-telegram"/></svg> <span data-en="Download App" data-bn="অ্যাপ ডাউনলোড">Download App</span></a>
+            <a class="text-link light" href="#inside"><span data-en="See the app preview" data-bn="অ্যাপ প্রিভিউ দেখুন">See the app preview</span> <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+        <div class="final-device" aria-hidden="true">
+          <div class="outline-phone">
+            <span class="outline-screen">
+              <span class="outline-label" data-en="TODAY’S CHECK" data-bn="আজকের চেক">TODAY’S CHECK</span>
+              <strong>৳41,999</strong>
+              <span class="outline-change">↓ ৳1,500</span>
+              <span class="outline-note" data-en="Galaxy A35 5G · 8/128 official" data-bn="Galaxy A35 5G · ৮/১২৮ অফিসিয়াল">Galaxy A35 5G · 8/128 official</span>
+            </span>
+          </div>
+          <span class="final-stamp">11:00<br>AM</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Minfo home">
+          <img src="assets/app-icon.png" alt="" width="34" height="34">
+          <span>Minfo</span>
+        </a>
+        <p><span data-en="A daily price watch for Android phones in Bangladesh." data-bn="বাংলাদেশের অ্যান্ড্রয়েড ফোনের জন্য দৈনিক প্রাইস ওয়াচ।">A daily price watch for Android phones in Bangladesh.</span></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#why" data-en="Why Minfo" data-bn="কেন Minfo">Why Minfo</a>
+        <a href="#how" data-en="How it works" data-bn="কীভাবে কাজ করে">How it works</a>
+        <a href="#inside" data-en="Inside the app" data-bn="অ্যাপের ভেতরে">Inside the app</a>
+        <a href="#questions" data-en="Questions" data-bn="প্রশ্ন">Questions</a>
+        <a href="https://t.me/AndroidFlashVerse" target="_blank" rel="noopener" data-en="Telegram ↗" data-bn="টেলিগ্রাম ↗">Telegram ↗</a>
+      </nav>
+      <div class="footer-meta">
+        <p><span data-en="Prices and phone data shown on this page are illustrative demo values, not live prices. Always confirm the final price with the seller." data-bn="এই পেজে দেখানো দাম ও ফোনের তথ্য উদাহরণমূলক ডেমো মান, লাইভ দাম নয়। চূড়ান্ত দাম সবসময় বিক্রেতার সাথে নিশ্চিত করুন।">Prices and phone data shown on this page are illustrative demo values, not live prices. Always confirm the final price with the seller.</span></p>
+        <p><span data-en="© 2026 Minfo · Made for Bangladesh" data-bn="© ২০২৬ Minfo · বাংলাদেশের জন্য তৈরি">© 2026 Minfo · Made for Bangladesh</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
